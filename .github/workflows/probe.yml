@@ -12,6 +12,7 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
       - run: python3 probe.py
+      - run: for f in out/*; do echo "=====FILE $f"; cat "$f"; done
       - uses: actions/upload-artifact@v7
         with:
           name: probe
