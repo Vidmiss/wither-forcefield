@@ -6,7 +6,7 @@ version = "${project.mod_version}+${project.range_name}-fabric"
 group = project.maven_group
 
 base {
-	archivesName = "witherforcefield-fabric-${project.range_name}"
+	archivesName = "witherforcefield"
 }
 
 dependencies {
