@@ -3,11 +3,14 @@
 	"id": "witherforcefield",
 	"version": "${version}",
 	"name": "Wither Forcefield",
-	"description": "Client-side visual: a Wither-armor style forcefield around players wearing a full set of enchanted netherite armor.",
+	"description": "Client-side visual: draws the Wither's armor swirl as a forcefield around each worn piece of enchanted netherite armor.",
 	"authors": [
-		"You"
+		"Vidmiss"
 	],
-	"license": "CC0-1.0",
+	"contact": {
+		"sources": "https://github.com/Vidmiss/wither-forcefield"
+	},
+	"license": "Vidmiss Non-Commercial License",
 	"icon": "assets/witherforcefield/icon.png",
 	"environment": "client",
 	"entrypoints": {
@@ -16,9 +19,9 @@
 		]
 	},
 	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${minecraft_range}",
+		"java": ">=${java_version}",
 		"fabric-api": "*"
 	}
 }
