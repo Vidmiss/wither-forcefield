@@ -66,13 +66,15 @@ for v in rels:
     f = open(f"{OUT}/mc-{mc}.txt", "w")
     dl = vj["downloads"]
     f.write(f"java={vj.get('javaVersion')}\n")
+    if "client_mappings" not in dl: continue
     if "client_mappings" in dl:
         txt = get(dl["client_mappings"]["url"]).decode()
-        blocks = re.split(r"\n(?=\S)", txt)
-        for b in blocks:
-            head = b.split(" -> ")[0]
-            if simple(head) in WANT:
-                f.write(b + "\n\n")
+        keep = False
+        for line in txt.splitlines():
+            if line.startswith("#"): continue
+            if line and not line[0].isspace():
+                keep = simple(line.split(" -> ")[0]) in WANT
+            if keep: f.write(line + "\n")
     else:
         jar = get(dl["client"]["url"])
         open("client.jar", "wb").write(jar)
@@ -88,6 +90,7 @@ def jar_classes(jarbytes, pattern):
     z = zipfile.ZipFile(io.BytesIO(jarbytes))
     return z, [n for n in z.namelist() if re.search(pattern, n)]
 
+import sys; sys.exit(0)
 seen = set()
 for v in rels:
     mc = v["id"]
