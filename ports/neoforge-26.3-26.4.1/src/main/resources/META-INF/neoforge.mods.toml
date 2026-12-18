@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Vidmiss Non-Commercial License"
+issueTrackerURL = "https://github.com/Vidmiss/wither-forcefield/issues"
+
+[[mods]]
+modId = "witherforcefield"
+version = "${version}"
+displayName = "Wither Forcefield"
+authors = "Vidmiss"
+displayURL = "https://github.com/Vidmiss/wither-forcefield"
+logoFile = "assets/witherforcefield/icon.png"
+description = "Client-side visual: draws the Wither's armor swirl as a forcefield around each worn piece of enchanted netherite armor."
+# Client-only: servers don't need it, and it doesn't make the server list show a mismatch.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.witherforcefield]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_min},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.witherforcefield]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_range}"
+ordering = "NONE"
+side = "CLIENT"

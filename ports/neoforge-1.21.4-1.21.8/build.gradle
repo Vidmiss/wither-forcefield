@@ -1,0 +1,42 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = "${project.mod_version}+${project.range_name}-neoforge"
+group = project.maven_group
+
+base {
+	archivesName = "witherforcefield-neoforge-${project.range_name}"
+}
+
+neoForge {
+	version = project.neo_version
+	mods {
+		witherforcefield {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+processResources {
+	def props = [version: project.version, minecraft_range: project.minecraft_range, neo_min: project.neo_min]
+	inputs.properties props
+	filesMatching("META-INF/neoforge.mods.toml") {
+		expand props
+	}
+}
+
+// Minecraft 1.21.x runs on Java 21, 26.x on Java 25.
+def javaVersion = project.minecraft_version.startsWith("1.") ? 21 : 25
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaVersion
+	it.options.encoding = "UTF-8"
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_witherforcefield" }
+	}
+}

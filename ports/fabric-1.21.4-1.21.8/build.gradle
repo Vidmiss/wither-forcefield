@@ -1,0 +1,44 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.range_name}-fabric"
+group = project.maven_group
+
+base {
+	archivesName = "witherforcefield-fabric-${project.range_name}"
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def props = [version: project.version, minecraft_range: project.minecraft_range, java_version: project.java_version]
+	inputs.properties props
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+// Minecraft 1.21.x runs on Java 21, 26.x on Java 25.
+def javaVersion = project.minecraft_version.startsWith("1.") ? 21 : 25
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaVersion
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.toVersion(javaVersion)
+	targetCompatibility = JavaVersion.toVersion(javaVersion)
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_witherforcefield" }
+	}
+}
